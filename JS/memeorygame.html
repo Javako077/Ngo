@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            text-align:center;
+        }
+
+        table,tr,td{
+            border:1px solid black;
+            border-collapse:collapse;
+
+        }
+        table tr td{
+            width:50px;
+            height:50px;
+            text-align:center;
+            font-size:30px;
+        }
+        h4{
+          height:30px;
+          width:170px;
+          border:1px solid blue;
+          border-radius:25px;
+          background:rgb(135, 228, 135);
+          text-align:center;
+          box-shadow:0px 2px 3px grey;
+          padding-top:10px
+        }
+         button{
+          height:30px;
+          width:175px;
+          border:1px solid rgb(133, 133, 221);
+          border-radius:25px;
+          text-align:center;
+          box-shadow:0px 2px 3px grey;
+          padding-top:8px; 
+          padding-bottom:10px;
+
+        } 
+        </style>
+</head>
+<body>
+    <h1 > Memory Game</h1>
+    <h1 id="hint"></h1>
+    <h4>No.of Chance left:<span id="noc">50</span></h4>
+    <h4 >Time Left:<span id="time">00:00</span></h4>
+    <table align="center">
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+         <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+
+         <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+
+         <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+         <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+
+
+
+
+    </table>
+    <hr/>
+    <button onclick="window.location.reload()" >Reset Game</button>
+    <audio src="audiogame.wav" id="sound1"></audio>
+    <audio src="audiogame2.wav" id="sound2"></audio>
+    <audio src="audiogame3.wav" id="sound3"></audio>
+    <script>
+      var winstatus=0;
+      var totalchance=50;
+        var emoji=["😂","😁","❤️","🤷‍♀️","😎","😍","🐒","💀","😈","🤡","🦍","🦈","🦆","🙉","😹","👽","👻","👹","😂","😁","❤️","🤷‍♀️","😎","😍","🐒","💀","😈","🤡","🦍","🦈","🦆","🙉","😹","👽","👻","👹"];
+      var alltd=document.querySelectorAll("td");
+      alltd.forEach((td,index)=>{
+       // td.innerHTML=emoji[index]
+       td.onclick=function()
+       {
+        tap(this,index)
+       }
+      })
+      var i=-1;
+      var j=-1;
+      function tap(td,index)//in place of td we use any variable
+      {
+        if (totalchance==0||totalseconds==0)
+      {
+        return false;
+      }
+      if(totalseconds==120){
+        timer();
+      }
+
+        updatechance(1);
+        sound1.play();
+        td.innerHTML=emoji[index];
+        if (i<0&& j<0)
+      {
+        i=index;
+      }
+      else{
+        j=index;
+        if(emoji[i]!=emoji[j])
+      {
+        setTimeout(()=>{
+            document.querySelectorAll("td")[i].innerHTML="" 
+            document.querySelectorAll("td")[j].innerHTML=""
+            i=-1;
+            j=-1;
+        },500);
+        sound2.play();
+      }
+      else{
+        i=-1;
+        j=-1;
+        updatechance(-1)
+        sound3.play();
+      }
+      }
+      checkwin()
+      }
+      function updatechance(x){
+        totalchance=totalchance-x;
+        noc.innerHTML=totalchance;
+        
+          //counting for blankbox
+          var count=0;
+          alltd.forEach((td,index)=>{
+           if( td.innerHTML==""){
+            count++
+           }
+
+          })
+          if(totalchance==0&&count>0)
+          {
+            hint.innerHTML="You Lost"
+          }
+      
+      }
+      var totalseconds=120;
+      function timer(){
+        totalseconds--;
+        var min=totalseconds/60;
+    
+        min=parseInt(min);
+        var sec=totalseconds%60;
+        time.innerHTML=min+":"+sec;
+
+        if(totalseconds>0&&winstatus==0){
+          setTimeout(()=>{
+            timer()
+          },1000);
+
+        }
+        if(totalseconds==0)
+        {
+          hint.innerHTML="You Lost"
+        }
+      }
+      function checkwin(){
+        var count=0;
+          alltd.forEach((td,index)=>{
+           if( td.innerHTML==""){
+            count++
+           }
+
+          })
+          if(count==0&&totalchance>0&&totalseconds>0){
+            hint.innerHTML="you win";
+            winstatus=1;
+
+          }
+          
+
+      }
+    </script>
+    
+</body>
+</html>

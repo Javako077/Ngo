@@ -1,0 +1,46 @@
+<html>
+    <head>
+
+    </head>
+    <body>
+        <h1>Password Generator</h1>
+        <input type="text" id="t1"/>
+
+        <button onclick="generate()">Generate</button>
+        <script>
+             function getrandom(min,max)
+                {
+                    var a=Math.random();
+                   // t1.value=a;
+                   a=a*(max-min)+min;
+                   a=parseInt(a);
+                   a=Math.floor(a);
+                   return a;
+                   //t1.value=a;
+                   //max-1 it means can not include max
+                   //max-1 it means can not include max
+                  // pass+=getrandom(0,9)
+                  // pass+=getrandom(0,9)
+                   //min+1
+                }
+           
+            function generate (){
+                var sp="!@#~$^&*()?_.%";
+                var pass="";
+                pass+=String.fromCharCode(getrandom(97,122));
+                pass+=String.fromCharCode(getrandom(97,122));
+                pass+=String.fromCharCode(getrandom(65,90));
+                pass+=String.fromCharCode(getrandom(65,90));
+                pass+=getrandom(0,9);
+                pass+=getrandom(0,9);
+                pass+=sp.charAt(getrandom(0,sp.length-1));
+                pass+=sp.charAt(getrandom(0,sp.length-1));
+                pass+=String.fromCharCode(getrandom(97,122));
+                pass+=String.fromCharCode(getrandom(65,90));
+                pass+=getrandom(0,9);
+                pass+=sp.charAt(getrandom(0,sp.length-1));
+                t1.value=pass;
+                }
+        </script>
+    </body>
+</html>

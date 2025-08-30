@@ -1,0 +1,154 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Megamenu</title>
+    <style>
+        /* .main{
+            height:auto;
+            width:100%;
+            background-color:cornflowerblue;
+        } */
+       *{
+        margin:0px;
+        padding:0px;
+
+       }
+      ul li{
+        height:30px;
+        width:100px;
+        float:left;
+            text-align:center;
+            background-color:aquamarine;
+            margin-left:100px;
+            margin-top:10px;
+
+
+        }
+        ul li:hover{
+            background-color:red;
+            display:block;
+
+
+        }
+/*       
+        ul ul {
+            display:none;
+        }
+         ul li:hover>ul{
+            background-color: red;
+            display:block;
+        }  */
+
+
+    </style>
+</head>
+<body>
+   
+        <ul>   
+        <li><a href=""  class="home">Home</a></li>
+        <li><a href="" class="about">About Us</a></li>
+        <li><a href="" class="contact">Contact</a></li>
+        <li><a href="" class="services" >Services</a>
+        <ul>
+           <li><a href="">services 1</a></li>
+           <li><a href="">services 2</a></li>
+           <li><a href="">services 3</a></li>
+           <li><a href="">services 4</a></li>
+
+        </ul>
+    </li>
+        <li><a href="" >Gallery</a></li>
+        </ul>
+    
+
+    
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaMenu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+"
+    <style>
+        .container{
+            height:50px;
+            width:100%;
+            border:2px solid;
+            display:flex;
+
+        }
+        .logo{
+            height:50px;
+            width:10%;
+            border:1px solid;
+        }
+        img{
+            height:50px;
+            width:50px;
+            border-radius:50%;
+
+        }
+        .menu{
+            height:50px;
+            width:70%;
+            border:1px solid;
+        }
+        ul li{
+          padding:5px 30px 5px 40px;
+           float:left;
+           list-style:none;
+           font-size:20px;
+           /* justify-content:center;
+             */
+             
+        }
+       
+        .icons{
+            height:50px;
+            width:20%;
+            border:1px solid;
+        }
+        .container-fluid{
+            margin-top:5px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container"> 
+        <div class="logo">
+            <img src="jyotilogo.jpeg">
+        </div>
+        <div class="menu">
+             <ul>   
+        <li><a href="#home"  class="home">Home</a></li>
+        <li><a href="#about" class="about">About Us</a></li>
+        <li><a href="#contact" class="contact">Contact</a></li>
+        <li><a href="#services" class="services" >Services</a>
+        <li><a href="#login" class="login" >Login</a>
+           
+            <ul>
+
+        </div>
+        <div class="search">
+          <div class="container-fluid">
+   
+    <form class="d-flex" role="search">
+      <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+      <button class="btn btn-outline-success" type="submit">Search</button>
+    </form>
+  </div>
+</nav>
+            
+
+        </div>
+
+    </div>
+    
+</body>
+</html>

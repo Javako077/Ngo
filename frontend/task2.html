@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin:0px;
+            padding:0px;
+
+        }
+        ul li {
+            height:40px;
+            width:250px;
+            background:rgb(116, 165, 206);
+            color:white;
+            float:left;
+            text-align:center;
+
+        }
+        ul li a:hover{
+            background-color:red;
+            display:block;
+            line-height:40px;
+
+        }
+        ul ul {
+            display:none;
+        }
+        ul li:hover>ul{
+            display:block;
+          
+            
+        }
+        ul ul ul{
+            margin-left:150px;
+        }
+    </style>
+</head>
+<body>
+    <ul>
+        <li><a href="">Home</a></li>
+        <li><a href="">About Us</a></li>
+        <li><a href="">Services</a>
+            <ul>
+                <li><a href="">Service 1</a></li>
+                <li><a href="">Service 2</a></li>
+                <li><a href="">Service 3</a></li>
+                <li><a href="">Service 4</a>
+                    <ul>
+                        <li><a href="">Service one</a></li>
+                        <li><a href="">Service two</a></li>
+                        <li><a href="">Service three</a></li>
+                        <li><a href="">Service four</a>
+                            <ul>
+                                <li><a href="">Service one</a></li>
+                                <li><a href="">Service two</a></li>
+                                <li><a href="">Service three</a></li>
+                                <li><a href="">Service four</a></li>
+                                <li><a href="">Service five</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li><a href="">Service five</a></li>
+                    </ul>
+                </li>
+                <li><a href="">Services 5</a></li>
+                    
+                    
+            </ul>
+        </li>
+        <li><a href="">Portfolio</a></li>
+        <li><a href="">Contact</a></li>
+    </ul>
+    
+</body>
+</html>

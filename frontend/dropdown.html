@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dropdown Sidebar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #cec5c5;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position:fixed;
+      top: 0;
+      left: -250px;
+      width: 250px;
+      height: 100%;
+      background: #111;
+      padding-top: 60px;
+      transition: 0.3s;
+      overflow-y: auto;
+     
+    }
+    .sidebar.active {
+      left: 0;
+    }
+    .sidebar a {
+      padding: 12px 20px;
+      text-decoration: none;
+      color: #ddd;
+      display: block;
+      transition: 0.2s;
+    }
+    .sidebar a:hover {
+      background: #1db954;
+      color: #fff;
+    }
+
+    /* Dropdown */
+    .dropdown-btn {
+      cursor: pointer;
+      border: none;
+      outline: none;
+      background: none;
+      color: #ddd;
+      width: 100%;
+      text-align: left;
+      padding: 12px 20px;
+      font-size: 16px;
+    }
+    .dropdown-btn:hover {
+      background: #1db954;
+      color: #fff;
+    }
+    .dropdown-container {
+      display: none;
+      background: #222;
+    }
+    .dropdown-container a {
+      padding-left: 40px;
+    }
+
+    /* Toggle button */
+    .open-btn {
+      font-size: 20px;
+      cursor: pointer;
+      background: #111;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+    }
+
+    .content {
+      margin-left: 20px;
+      padding: 20px;
+    }
+    .img{
+        height:350px;
+        width:350px;
+        border:1px solid;
+        border-radius:80px;
+        box-shadow:0px 8px 30px 0px grey;
+        margin-left:300px;
+        margin-top:20px;
+    }
+    h1{
+        text-align:center;
+        /* padding-left:400px; */
+        /* margin-left:50px; */
+    }
+    .details{
+        height:500px;
+        width:100%;
+        display:flex;
+        /* background:linear-gradient(blue,white,aqua); */
+        /* border:20px solid; */
+
+    }
+    .para{
+        height:500px;
+        width:500px;
+        margin-left:20px;
+        margin-top:70px;
+
+       
+        
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toggle Button -->
+  <button class="open-btn" onclick="toggleSidebar()">☰ Menu</button>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+
+    <button class="dropdown-btn">Services ▾</button>
+    <div class="dropdown-container">
+      <a href="#">Web Design</a>
+      <a href="#">Development</a>
+      <a href="#">Api</a>
+    </div>
+
+    <button class="dropdown-btn">Projects ▾</button>
+    <div class="dropdown-container">
+      <a href="#">Portfolio</a>
+      <a href="#">Case Studies</a>
+    </div>
+
+    <a href="#">Contact</a>
+    <a href="#">History</a>
+    <a href="#">Setting</a>
+  
+    
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <h1>Welcome to My Webpage</h1>
+    <div class="details">
+    <img src="mypic.jpg" class="img">
+     <p class="para">Hi, I'm Jyoti Pandey, a passionate and creative Fullstack developer who loves turning ideas into interactive and user-friendly digital experiences. I specialize in building projects with HTML, CSS, and JavaScript, and I'm constantly learning new technologies to improve my skills.
+
+I enjoy solving problems, designing clean interfaces, and creating projects like calculators, games, and responsive websites that make learning and exploring fun. My goal is to keep growing as a developer and build applications that not only work smoothly but also leave a lasting impression on users.
+
+When I'm not coding, I love exploring new tools, improving my design sense, and challenging myself with exciting projects..</p>
+    </div>
+    
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+
+    // Dropdown functionality
+    let dropdowns = document.getElementsByClassName("dropdown-btn");
+    for (let i = 0; i < dropdowns.length; i++) {
+      dropdowns[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        let dropdownContent = this.nextElementSibling;
+        if (dropdownContent.style.display === "block") {
+          dropdownContent.style.display = "none";
+        } else {
+          dropdownContent.style.display = "block";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

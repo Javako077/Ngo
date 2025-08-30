@@ -1,0 +1,46 @@
+<html>
+    <head>
+
+    </head>
+    <body>
+        Enter Your Password
+        <input type="password" id="t1"/>
+        <!-- <input type="checkbox" id="t2" onclick="showpassword()"/> -->
+         <img src="view.png" style="height:20px;" id="myimg1" onclick="showpwd()"/>
+        <br/>
+        <br/>
+        <button>Submit</button>
+        <script>
+            function showpassword()
+            {
+                if(t2.checked){
+                    t1.type="text";
+
+                }
+                else{
+                    t1.type="password";
+                }
+
+
+                //alert(t2.checked);
+            }
+            var status=1;
+            function showpwd(){
+                if(status==1)
+            {
+                t1.type="text";
+                myimg1.src="hide.png";
+                status=2;
+            }
+            else if(status==2)
+            {
+            t1.type="password"
+            myimg1.src="view.png"
+            status=1
+            }
+
+            }
+
+        </script>
+    </body>
+</html

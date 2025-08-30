@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            text-align:center;
+
+        }
+        table,tr,td{
+
+            border:1px solid black;
+            border-collapse: collapse;
+            
+        }
+        table,tr,td{
+             height:50px;
+            width:50px;
+        }
+        img{
+            width:60px;
+            height:60px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Puzzle game</h1>
+    <h2 id="h"></h2>
+    <h4>Left Moves:<span id="moves">15</span></h4>
+    <table align="center" border="2px">
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </table>
+    <!-- <img src="" alt=""> -->
+    <script>
+        var foldername="JS/";
+
+        var parts=["image1x1.jpg",
+         "image1x2.jpg",
+          "image1x3.jpg",
+          " image1x4.jpg",
+         
+          "image2x1.jpg", 
+           " image2x2.jpg", 
+            "image2x3.jpg ",
+            "image2x4.jpg",
+            "image3x1.jpg",
+             " image3x2.jpg ",
+              "image3x3.jpg ",
+              "image3x4.jpg", 
+              "image4x1.jpg ",
+              "image4x2.jpg ",
+              "image4x3.jpg",
+             "image4x4.jpg"
+        ];
+        var solved=["image1x1.jpg",
+        "image2x1.jpg", 
+        "image3x1.jpg",
+        "image4x1.jpg ",
+          "image1x2.jpg",
+          " image2x2.jpg",
+          " image3x2.jpg ",
+           "image4x2.jpg ",
+
+          "image1x3.jpg",
+           "image2x3.jpg ",
+           "image3x3.jpg ",
+           "image4x3.jpg",
+             " image1x4.jpg",
+             "image2x4.jpg",
+             "image3x4.jpg",   
+             "image4x4.jpg"
+         ];     
+             var alltd=document.querySelectorAll("td");
+        alltd.forEach((td,index)=>{
+            td.innerHTML=`<img src=${foldername+parts[index]}>`;
+            td.onclick=function(){
+                tap(this,index);
+            }
+        });
+        var i=-1;
+        var j=-1;
+        var totalmoves=15;
+        var gamestatus=0;
+        function tap(td,index){
+            if(totalmoves==0||gamestatus>0){
+                return false;
+                        }
+                        td.style.outline="2px solid yellow";
+                        if(i<0&&j<0){
+                            //first element click 
+                            i=index;
+
+                        }
+                        else{
+                            //second element tap
+                            j=index;
+                            var temp=alltd[i].innerHTML;
+                            alltd[i].innerHTML=alltd[j].innerHTML;
+                            alltd[j].innerHTML=temp;
+                            //moves
+                            totalmoves--;
+                            moves.innerHTML=totalmoves;
+                            //swap the image in array
+                            var t=parts[i];
+                            parts[i]=parts[j];
+                            parts[j]=t;
+                            //now check if puzzle is solved
+                            if(parts.toString()==solved.toString()){
+                                h.innerHTML="solved";
+                                gamestatus=1;
+
+                            }
+                            //rest outline colors
+                            alltd[i].style.outline="";
+                            alltd[j].style.outline="";
+                            //rest index 
+                            i=-1;
+                            j=-1;
+
+                           
+                        }
+            
+        }
+
+
+
+        
+    </script>
+    
+</body>
+</html>

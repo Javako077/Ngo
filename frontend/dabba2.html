@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dabba2</title>
+    <style>
+        #div1{
+            position:relative;
+            height:200px;
+            width:200px;
+            margin:100px;
+            padding:10px;
+            border:1px solid;
+        }
+        #div2{
+            padding:50px;
+            position:absolute;
+            border:1px solid black;
+            background:red;
+            transform:rotateX(60deg);
+            transform-style:preserve-3d;
+        }
+        #div3{
+            padding:60px;
+            position:absolute;
+            border:1px solid black;
+            background:yellow;
+            transform:rotateY(-60deg);
+        }
+    </style>
+</head>
+<body>
+    <div id="div1">
+        <div id="div2">Hello
+            <div id="div3"></div>
+        </div>
+    </div>
+    
+</body>
+</html>

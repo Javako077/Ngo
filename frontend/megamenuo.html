@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    *{
+        margin:0px;
+        padding:0px;
+    }
+    ul{
+        list-style:none;
+    }
+    ul li {
+        height:50px;
+        width:270px;
+        background:yellow;
+        float:left;
+        text-align:center;
+
+    }
+    ul li a{
+        text-decoration:none;
+        line-height:50px;
+        font-size:20px;
+        font-weight:bold;
+      
+
+    }
+    ul li a:hover{
+        background:red;
+        display:block;
+    }
+    ul ul {
+        display:none;
+    }
+    ul li:hover>ul{
+        display:block;
+
+    }
+    ul ul ul{
+        margin-left:150px;
+    }
+
+    </style>
+</head>
+<body>
+    <ul>
+         <li><a href="http://127.0.0.1:5500/frontend/task1.html">Home</a></li>
+           <!--any link can be link with the help of href the this link goes any other page -->
+        <li><a href="">About</a></li>
+        <li><a href="">Gallery</a>
+            <ul>
+                <li><a href="">Img </a></li>
+                <li> <a href="">Video</a>
+                <ul>
+                    <li><a href="">Movies</a></li>
+                    <li><a href="">Song</a></li>
+
+                </ul>
+            </li>
+            </ul>
+        
+        </li>
+        <li><a href="">Contact Us</a></li>
+        <li><a href="">Services</a></li>
+    </ul>
+    
+</body>
+</html>

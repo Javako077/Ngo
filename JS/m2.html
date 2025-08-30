@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            text-align:center;
+        }
+
+        table,tr,td{
+            border:1px solid black;
+            border-collapse:collapse;
+            
+
+        }
+        table tr td{
+            width:50px;
+            height:50px;
+            text-align:center;
+            font-size:30px;
+            background-color:rgb(126, 177, 235);
+        }
+        h1{
+            color:brown;
+        }
+        </style>
+</head>
+<body >
+    <h1> Memory Game</h1>
+    <h1 id="chance" onclick="noofchance()">Chances:</h1>
+    
+    <h1 id="time" onclick="starttimer()">00:00</h1>
+    <table align="center" >
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+         <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+
+         <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+
+         <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+         <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+
+
+    </table>
+    <audio src="audiogame.wav" id="sound1"></audio>
+    <script>
+        var emoji=["😂","😁","❤️","🤷‍♀️","😎","😍","🐒","💀","😈","🤡","🦍","🦈","🦆","🙉","😹","👽","👻","👹","😂","🤷‍♀️","😎","🐒","💀","😁","😈","😍","🤡","🦍","🦈","❤️","🦆","🙉","😹","👽","👻","👹"];
+      var alltd=document.querySelectorAll("td");
+      alltd.forEach((td,index)=>{
+       // td.innerHTML=emoji[index]
+       td.onclick=function()
+       {
+        tap(this,index)
+       }
+      })
+      
+
+      var i=-1;
+      var j=-1;
+      function tap(td,index)//in place of td we use any variable
+      {
+        /*setInterval(( )=>{
+          chance--;
+          document.getElementById("chance").innerHTML=chance;
+
+        },);*/
+       
+      
+        let chance=50;
+        sound1.play();
+        td.innerHTML=emoji[index];
+        if (i<0&& j<0)
+      {
+        i=index;
+      }
+      else{
+        j=index;
+        if(emoji[i]!=emoji[j])
+      { chance--;
+        setTimeout(()=>{
+            document.querySelectorAll("td")[i].innerHTML="" 
+            document.querySelectorAll("td")[j].innerHTML=""
+            i=-1;
+            j=-1;
+        },500);
+      }
+      else{
+        i=-1;
+        j=-1;
+       /*function noofchance() {
+        let numofchance=50;
+        /*while(i<=50)
+      {
+        var num=numofchance-1;
+       // console.log(num)
+        document.getElementById("chance").innerHTML=50
+      }*/
+    
+        
+
+      }
+      }
+      let sec=0;
+      let min=2;
+      setInterval(()=>{
+        sec++;
+        if(sec===60){
+            min--
+            sec=0;
+            console.log(sec)
+        }
+        document.getElementById("time").innerHTML=min+":"+sec;
+      },1000);
+    /*function starttimer(){
+     let sec=0;
+     let min=2;
+     sec++;
+      if(sec===60){
+        min=min--;
+        sec=0;
+             }
+            // var tm=min+":"+sec;
+             document.getElementById("time").innerHTML=min+":"+sec
+             setTimeout(starttimer, 1000);
+    }*/
+    
+   /* function Shuffle(){
+        emoji.forEach((emoji)=>{
+            let random=Math.floor(Math.random());
+            emoji.style.order=random
+        })
+    }*/
+
+      }
+    </script>
+    
+</body>
+</html>

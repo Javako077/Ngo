@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin:0px;
+            font-family:Arial, Helvetica, sans-serif;
+            background:#f4f4f4;
+            /* background:green; */
+
+        }
+        nav{
+            background:#333;
+            padding:10px 0;
+            display:flex;
+            width:100%;
+            justify-content:center;
+
+        }
+        .menu{
+            
+            list-style:none;
+            display:flex;
+            justify-content:center;
+            margin:0;
+            padding:0;
+        }
+        .menu li{
+             margin:0 30px; /*right n left=30px */
+           
+
+        }
+        .menu a{
+            color:white;
+            text-decoration:none;
+            font-size:20px;
+            padding:8px 12px ;
+            transition:background-color 0.3s,color 0.3s;
+           
+        }
+        .menu a:hover{
+            background:#575757;
+            border-radius:4px;
+
+        }
+        @media (max-width:600px){
+            .menu {
+                flex-direction:column;
+                align-items:center;
+            }
+            .menu li{
+                margin:10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+     <nav>
+    <ul class="menu">
+       
+        <li><a href="">Home</a></li>
+        <li><a href="">About</a></li>
+        <li><a href="">Contact</a></li>
+        <li><a href="">Services</a></li>
+        </nav>
+    </ul>
+    
+</body>
+</html>

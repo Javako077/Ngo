@@ -1,0 +1,33 @@
+img{
+    height:50px;
+    width:50px;
+    border:1px solid;
+    border-radius:50%;
+}
+.logo{
+    font-size:20px;
+    color:white;
+    margin-left:20px;
+}
+
+nav{
+    height:auto;
+    width:100%;
+    display:flex;
+   
+    
+
+}
+form{
+    margin-left:1000px;
+    /* margin-bottom:500px; */
+}
+.img1{
+    margin-right:25px;
+}
+.login{
+    margin-right:20px;
+}
+.signup{
+    margin-right:10px;
+}

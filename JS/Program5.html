@@ -1,0 +1,101 @@
+<html>
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+    </head>
+    <body>
+        <h2>Password Strength Checker</h2>
+        Enter Strong Password
+        <input type="password" id="t1" onkeyup="checkstrength()"/>
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="progress">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" id="progress"style=" width:0%;"></div>
+                </div>
+            </div>
+        </div>
+        <hr/>
+        <h4>Use these character for strong password</h4>
+        <ul>
+            <li id="li1">Use Uppercase Letter like A to Z</li>
+            <li>Use Lowercase Letter like a to z</li>
+            <li>Use Digits like 1,2,3,etc</li>
+            <li>Use Special Symbols like #,@,$,etc</li>
+            <li>Password should be greater than 8 digit</li>
+        </ul>
+        <script>
+            function checkstrength()
+            {
+            var pass=t1.value;
+            var score=0;
+            if(pass.length>8)
+            {
+                score++;
+            }
+            if(pass.match(/[0-9]/))
+            {
+                score++
+
+            }
+            if(pass.match(/[A-Z]/))
+            {
+                score++;
+                li1.innerHTML="Use Uppercase Letter✅"
+            }
+            else{
+                li1.innerHTML="Use Uppercase Letter"
+            }
+            if(pass.match(/[a-z]/))
+            {
+                score++;
+            }
+            if(pass.match(/[@#$&^*.?+-_!~]/))
+            {
+                score++;
+                
+            }
+            if(score==1)
+            {
+                progress.innerHTML="Very weak"
+                progress.style.width="20%"
+                //progress.classList.add("bg-danger")
+                progress.style.backgroundcolor="blue";
+            }
+            else if(score==2)
+            {
+                progress.innerHTML="Still weak"
+                progress.style.width="40%"
+                progress.classList.add("bg-warning")
+                progress.classList.remove("bg-danger")
+            }
+            else if(score==3)
+            {
+                progress.innerHTML="Medium"
+                progress.style.width="60%"
+                progress.classList.add("bg-info")
+                progress.classList.remove("bg-warning")
+    
+            }
+            else if(score==4)
+            {
+                progress.innerHTML="Strong"
+                progress.style.width="80%"
+                progress.classList.add("bg-primary")
+                progress.classList.remove("bg-info")
+            }
+            else if(score==5)
+            {
+                progress.innerHTML="Unbreakable"
+                progress.style.width="100%"
+                progress.classList.add("bg-sucess")
+                progress.classList.remove("bg-primary")
+            }
+            else{
+                progress.innerHTML=""
+                progress.style.width="0%"
+            }
+
+            }
+        </script>
+    </body>
+</html>

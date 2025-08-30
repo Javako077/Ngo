@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <style>
+    /* ===== Global Styles ===== */
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: 
+    border-box; 
+    font-family: Arial, sans-serif;
+    }
+    body{
+    background: #f5f5f5; 
+    color: #333; 
+    line-height: 1.6;
+    }
+    a {
+        text-decoration: none; 
+        color: inherit;
+    }
+    h1, h2, h3 {
+    margin-bottom: 10px;
+    }
+
+    /* ===== Navbar ===== */
+    header {
+      background: #222;
+      color: #fff;
+      padding: 15px 20px;
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+    nav ul {display: flex; list-style: none;}
+    nav ul li {margin: 0 15px;}
+    nav ul li a {color: #fff; font-weight: bold; transition: 0.3s;}
+    nav ul li a:hover {color: #00adb5;}
+
+    /* ===== Hero Section ===== */
+    #hero {
+      height: 150vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://picsum.photos/1600/900') no-repeat center/cover;
+      display: flex; 
+      justify-content:center; 
+      align-items: center; 
+      flex-direction: column;
+      text-align: center; 
+      color: #fff; 
+      padding: 0 20px;
+    }
+    #hero h1 {
+        font-size: 3rem;
+    }
+    #hero p {
+        margin: 15px 0;
+    }
+    #hero button {
+      padding: 10px 20px; 
+      border: none; 
+      border-radius: 5px;
+      background: #00adb5; 
+      color: #fff; 
+      cursor: pointer; 
+      transition: 0.3s;
+    }
+    #hero button:hover {
+        background: #007b80;
+    }
+
+    /* ===== Section General ===== */
+    section {
+        padding: 80px 20px; 
+        max-width: 1000px; 
+        margin: auto;}
+
+    /* About */
+    #about {
+        display: flex; 
+        gap: 20px; 
+        align-items: center; 
+        flex-wrap: wrap;}
+    #about img {
+        width: 200px; 
+        border-radius: 10px;
+    }
+    #about div {
+        flex: 1;
+    }
+
+    /* Skills */
+    #skills .skill {
+        margin: 10px 0;
+    }
+    .bar {
+        background: #ddd; 
+        border-radius: 20px; 
+        overflow: hidden;}
+    .bar span {
+        display: block; 
+        height: 20px; 
+        background: #00adb5;}
+
+    /* Projects */
+    #projects {
+        display: grid; 
+        grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); 
+        gap: 20px;
+    }
+    .card {
+        background: #fff; 
+        border-radius: 10px; 
+        padding: 15px; 
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .card img {
+        width: 100%; 
+        border-radius: 10px;
+    }
+
+    /* Contact */
+    form {
+        display: flex; 
+        flex-direction: column; 
+        gap: 15px;
+    }
+    input, textarea {
+        padding: 10px; 
+        border-radius: 5px; 
+        border: 1px solid #ccc;
+    }
+    button {
+        background: #00adb5; 
+        color: #fff; 
+        border: none; 
+        padding: 10px; 
+        cursor: pointer; 
+        border-radius: 5px;
+    }
+    button:hover {
+        background: #007b80;
+    }
+
+    /* Footer */
+    footer {
+        background: #222; 
+        color: #fff; 
+        text-align: center; 
+        padding: 20px;
+    }
+     .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 30px;
+      max-width: 700px;
+      width: 90%;
+      padding: 20px;
+      background: #121212;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    .skill {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+    .percent {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #1db954;
+      margin-bottom: 8px;
+    }
+    .title {
+      font-size: 1rem;
+      color: #ddd;
+    }
+    .projects {
+      max-width: 1100px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+    .projects h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #1db954;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 15px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+    .card a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #1db954;
+      color: #fff;
+      font-size: 0.9rem;
+      transition: background 0.3s ease;
+    }
+    .card a:hover {
+      background: #158a3b;
+    }
+    .pic{
+      height:400px;
+      width:400px;
+      border-radius:50%;
+      margin-top:100px;
+      padding-top:20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h2>MyPortfolio</h2>
+    <nav>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero">
+    <img src="mypic.jpg" class="pic">
+    <h1>Hello, I'm <span style="color:#00adb5;">Jyoti Pandey</span></h1>
+    <p>Frontend Developer</p>
+    <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Hire Me</button>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <img src="https://picsum.photos/200" alt="Me">
+    <div>
+      <h2>About Me</h2>
+      <p>Hi, I'm Jyoti Pandey, a passionate and creative Fullstack developer who loves turning ideas into interactive and user-friendly digital experiences. I specialize in building projects with HTML, CSS, and JavaScript, and I'm constantly learning new technologies to improve my skills.
+
+I enjoy solving problems, designing clean interfaces, and creating projects like calculators, games, and responsive websites that make learning and exploring fun. My goal is to keep growing as a developer and build applications that not only work smoothly but also leave a lasting impression on users.
+
+When I'm not coding, I love exploring new tools, improving my design sense, and challenging myself with exciting projects..</p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills-container">
+    <div class="skill">
+      <div class="percent" data-target="95">0%</div>
+      <div class="title">HTML</div>
+    </div>
+    <div class="skill">
+      <div class="percent" data-target="70">0%</div>
+      <div class="title">CSS</div>
+    </div>
+    <div class="skill">
+      <div class="percent" data-target="60">0%</div>
+      <div class="title">JavaScript</div>
+    </div>
+    <div class="skill">
+      <div class="percent" data-target="65">0%</div>
+      <div class="title">Python</div>
+    </div>
+     <div class="skill">
+      <div class="percent" data-target="50">0%</div>
+      <div class="title">Java</div>
+    </div>
+     <div class="skill">
+      <div class="percent" data-target="40">0%</div>
+      <div class="title">C</div>
+    </div>
+     <div class="skill">
+      <div class="percent" data-target="65">0%</div>
+      <div class="title">Mysql</div>
+    </div>
+     <div class="skill">
+      <div class="percent" data-target="50">0%</div>
+      <div class="title">Ms Excel</div>
+    </div>
+  </div>
+
+    <!-- <div class="skill"><p>HTML</p><div class="bar"><span style="width:90%"></span></div></div>
+    <div class="skill"><p>CSS</p><div class="bar"><span style="width:50%"></span></div></div>
+    <div class="skill"><p>JavaScript</p><div class="bar"><span style="width:30%"></span></div></div> -->
+
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+   <div class="card">
+        <img src="https://picsum.photos/400/200?random=3" alt="Project 3">
+        <div class="card-content">
+          <h3>Spotify Clone</h3>
+          <p>A mini Spotify UI clone with music controls built in HTML, CSS, JS.</p>
+          <a href="https://your-link-here.com" target="_blank">View Project</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=2" alt="Project 2">
+        <div class="card-content">
+          <h3>Calculator App</h3>
+          <p>A simple and modern calculator built with HTML, CSS, and JavaScript.</p>
+          <a href="https://your-link-here.com" target="_blank">View Project</a>
+        </div>
+      </div>
+       <div class="card">
+        <img src="https://picsum.photos/400/200?random=4" alt="Project 4">
+        <div class="card-content">
+          <h3>Weather App</h3>
+          <p>A weather app fetching real-time data using API and JS.</p>
+          <a href="https://your-link-here.com" target="_blank">View Project</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=3" alt="Project 3">
+        <div class="card-content">
+          <h3>Tictactoe Game</h3>
+          <p>The Tic Tac Toe Game is a classic two-player strategy game created using HTML, CSS, and JavaScript. Players take turns marking spaces on a 3×3 grid — one as X and the other as O. The goal is to be the first to align three marks in a row (horizontally, vertically, or diagonally).</p>
+          <a href="https://Tictactoe.html.com" target="_blank">View Project</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=3" alt="Project 3">
+        <div class="card-content">
+          <h3>Memory Game</h3>
+          <p>The Memory Game is a fun and interactive brain-training game built using HTML, CSS, and JavaScript. The objective of the game is to test and improve the player’s memory skills by matching pairs of identical cards.</p>
+          <a href="https://your-link-here.com" target="_blank">View Project</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=3" alt="Project 3">
+        <div class="card-content">
+          <h3>Spotify Clone</h3>
+          <p>A mini Spotify UI clone with music controls built in HTML, CSS, JS.</p>
+          <a href="https://your-link-here.com" target="_blank">View Project</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/400/200?random=3" alt="Project 3">
+        <div class="card-content">
+          <h3>Spotify Clone</h3>
+          <p>A mini Spotify UI clone with music controls built in HTML, CSS, JS.</p>
+          <a href="https://your-link-here.com" target="_blank">View Project</a>
+        </div>
+      </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="sendMessage(event)">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p id="response" style="margin-top:10px; color:green;"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 MyPortfolio | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Simple form submission message
+    function sendMessage(e){
+      e.preventDefault();
+      document.getElementById("response").innerText = "✅ Thank you! Your message has been sent.";
+      e.target.reset();
+    }
+     document.querySelectorAll(".percent").forEach(el => {
+      let target = +el.getAttribute("data-target");
+      let count = 0;
+      let update = setInterval(() => {
+        if (count >= target) {
+          clearInterval(update);
+        } else {
+          count++;
+          el.textContent = count + "%";
+        }
+      }, 20); // speed
+    });
+  </script>
+
+</body>
+</html>

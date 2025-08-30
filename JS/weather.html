@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #heading{
+            text-align:center;
+            font-size:80px;
+            font-weight:bold;
+            color:ivory;
+
+        }
+      
+        /* #body{
+            font-size:40px;
+
+        } */
+        #t1{
+            height:80px;
+            width:400px;
+            box-shadow:0px 2px 3px gray;
+            border:2px solid black;
+            border-radius:25px;
+            font-size:40px;
+            padding-left:50px;
+            box-shadow:10px 20px 20px black;
+            
+
+        }
+        button{
+            height:70px;
+            width:400px;
+            font-size:40px;
+            background-color:rgb(18, 160, 25);
+            border:2px solid black;
+            box-shadow:20px 20px 20px rgb(15, 15, 15);
+            box-sizing:content-box;
+        }
+        p{
+            font-size:40px;
+            color:antiquewhite;
+            font-weight:bold;
+
+        }
+        
+    </style>
+</head>
+<body style="background-color:rgb(110, 127, 184); img src=""">
+    <h1 id="heading">Weather App<h1>
+        Enter City name 
+        <input type="text" id="t1"/>
+
+        <button onclick="getinfo()">Get Weather Info</button>
+        <hr/>
+        <p>Temperature:<span id="data1"></span></p>
+        <p>Weather Info:<span id="data2"></span></p>
+        <p>Weather Icons:<span id="data3"></span></p>
+        <p>Feels Like:<span id="data4"></span></p>
+        <p>Wind Speed:<span id="data5"></span></p>
+        <p>Wind Direction:<span id="data6"></span></p>
+        <p>Humidity:<span id="data7"></span></p>
+        <p>Location Info:<span id="data8"></span></p>
+        <p>Sun Set:<span id="data9"></span></p>
+        <p>Sun Rise:<span id="data10"></span></p>
+        <p>Recorded At:<span id="data11"></span></p>
+
+    <script>
+        function getinfo(){
+            var city=t1.value;
+            if(city!="")
+        {
+            fetch("http://api.weatherstack.com/current?access_key=c0fb171deae8c02b10f12851e4652916&query="+city)
+            .then((response)=>{
+                return response.json();
+            }
+        ).then((data)=>{
+            console.log(data);
+            data1.innerHTML=data.current.temperature;
+            data2.innerHTML=data.current.weather_descriptions[0];
+            data3.src=data.current.weather_icons[0];
+            data4.innerHTML=data.current.feelslike;
+            data5.innerHTML=data.current.wind_speed;
+            data6.innerHTML=data.current.wind_dir;
+            data7.innerHTML=data.current.humidity;
+            data8.innerHTML=data.location.name+","+data.location.region+","+data.location.country;
+            data9.innerHTML=data.current.astro.sunset;
+            data10.innerHTML=data.current.astro.sunrise;
+            data11.innerHTML=data.current.observation_time;
+
+
+        })
+
+        }
+        else{
+            alert("please enter city name")
+        }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #t1{
+            height:50px;
+            width:200px;
+            border:2px solid green;
+            border-radius:25px;
+            text-align:center;
+            font-size:20px;
+            border-style:groove;
+
+        }
+        #p{
+            height:50px;
+            width:100px;
+            border:2px solid blue;
+        }
+    </style>
+
+</head>
+<body   
+ onload="shortnm()" style="background-color:rgb(172, 125, 125)">
+
+
+     Enter Your name
+    <input type="text" id="t1">
+    <button  onclick="shortnm()" id="p">Print</button>
+    <hr>
+    <p id="para"></p>
+    <script>
+        function shortnm(){
+            var name=document.getElementById("t1").value;
+           var short= name.substr(0,1);
+        //    document.write(short);
+           
+            // document.getElementById("para").innerHTML=short;
+            for(var i =0;i<=name.length;i++){
+
+                var split= i.split(" ");
+                var arr=split[length-1];
+               // document.write(arr)
+                
+              
+                }
+                var str=short+arr;
+                  document.getElementById("para").innerHTML=str;
+                
+             }
+           // document.write(name.lastIndexOf())
+            
+
+            
+        }
+
+    </script>
+    
+</body>
+</html>

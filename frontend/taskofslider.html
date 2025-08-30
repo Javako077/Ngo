@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="newpage.html" rel="styelsheet">
+    <style>
+        *{
+            margin:0px;
+            padding:0px;
+        }
+        .container{
+            height:600px;
+            width:700px;
+            margin:10px auto;
+            border:1px solid;
+            display:flex;
+
+        }
+        img{
+            height:30px;
+            width:30px;
+            border:1px solid;
+            border-radius:50%;
+            margin-left:10px;
+            margin-top:5px;
+        }
+        i{
+            /* margin-top:20px; */
+            margin-left:10px;
+            
+            font-size:30px;
+            padding-top:20px;
+            animation:move 4s linear infinite;
+        }
+        ul{
+            margin-top:30px;
+            font-size:25px;
+            list-style:none;
+            /* background-color:grey; */
+            display:none;
+           
+        }
+        i:hover>ul{
+            display:block;
+            /* transition:scale(1.3);
+             */
+
+        }
+        /* i:hover{
+            animation-play-state:paused;
+
+        } */
+        /* @keyframes move{
+            0%{transform:translateX(0);}
+            100%{transform:translateX(200px);}
+        } */
+         .div1{
+            margin-left:10px;
+            margin-top:5px;
+         }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="jyotilogo.jpeg">
+        </div>
+        <div>
+            <i class="bi bi-list">
+                
+             <ul id="list">
+                <li>Dashboard</li>
+                <br>
+                <li>Category</li>
+                <br>
+                <li>Post</li>
+                <br>
+                <li>Analytics</li>
+                <br>
+                <li>Chart</li>
+                <br>
+                <li>Plugs</li>
+                <br>
+                <li>Explore</li>
+                <br>
+                <li>History</li>
+                <br>
+                <li>Setting</li> 
+            </ul>
+            
+            </i>
+           
+        </div>
+        <div class="div1">
+           <h3> Drop Down Sidebar</h3>
+         <!-- <div ><a href="newpage.html">menu</a></div> -->
+        </div>
+
+    </div>
+    
+</body>
+</html>

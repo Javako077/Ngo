@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+    <style>
+        *{
+            margin:0px;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body{
+            background:linear-gradient(135deg,#74ebd5,#9face6);
+            height:100vh; /*vh=visible height */
+            display:flex;
+            align-items:center;/*column compress*/
+            justify-content: center; /* row compress*/
+
+        }
+        .container{
+            animation:slideUp 1s ease-in-out forwards;
+            /* opacity:0; */
+
+        }
+        .signup-form{
+            background:#fff;
+            padding:2.5rem;
+            border-radius:15px;
+            box-shadow:0 10px 25px grey;
+            width:350px;
+            text-align:center;
+
+        }
+         .signup-form h2{
+            margin-bottom:20px;
+            color:#333;
+
+         }
+          .signup-form input{
+            width:100%;
+            padding:12px 15px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:8px;
+            transition:all 0.3s ease;
+          }
+          .signup-form button{
+            width:100%;
+            padding:12px ;
+            color:white;
+            background:rgb(100, 100, 150);
+            border-radius:8px;
+            cursor:pointer;
+            margin-top:10px;
+            transition:background 0.3s ease;
+
+
+        }
+        .login-link{
+            margin-top:15px;
+            font-size:0.9em;
+
+        }
+        .login-link a{
+            color:rgb(17, 7, 160);
+            text-decoration:none;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form class="signup-form">
+            <h2>Sign-Up</h2>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email address" required>
+            <input type="password"  id="pwd" placeholder="password" required>
+            <button type="submit" >Create Account</button>
+            <p class="login-link">Already have  an account?<a href="#"> Log in</a></p>
+        </form>
+
+    </div>
+    <script>
+        function pwd(){
+            var pwd
+        }
+
+    </script>
+</body>
+</html>

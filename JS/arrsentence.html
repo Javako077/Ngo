@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body onload="writetext()">
+    <h1 id="myh1"></h1>
+    <script>
+        var mytxt=["I'm a Front-End Developer",
+        "I'm a UI Design",
+        "I'm a Software Developer",
+        "I'm a Full stack Developer",
+        "I'm a python Developer",];
+        var i=0;
+        var j=0;
+        var length=0;
+        var txt=""
+        function writetext(){
+             txt=mytxt[i];
+            i++;
+            length=txt.length;
+            myh1.innerHTML="";
+            j=0;
+            write();  
+         }
+         function write()
+         {
+            if(j<length)
+         {
+            setTimeout(()=>{
+                myh1.innerHTML+=txt.charAt(j)
+                j++
+                write();
+            },100)
+         }
+         else{
+            writetext();
+         }
+         }
+        </script>
+
+    
+</body>
+</html>

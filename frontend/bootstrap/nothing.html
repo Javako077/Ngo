@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Community NGO — About & Volunteers</title>
+  <meta name="description" content="About our NGO and spotlight on volunteers" />
+
+  <!-- Google Fonts (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: linear-gradient(135deg,#06b6d4 0%,#3b82f6 100%);
+      --radius: 14px;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 24px rgba(20,20,40,0.06);
+      --max-width: 1100px;
+      color-scheme: light;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(59,130,246,0.06), transparent),
+                  radial-gradient(1000px 500px at 90% 80%, rgba(6,182,212,0.04), transparent),
+                  var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:#0f172a;
+      line-height:1.45;
+      padding:48px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    /* .container{
+      width:100%;
+      max-width:var(--max-width);
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:28px;
+      align-items:start;
+    } */
+
+    /* Header / Hero */
+    header{
+      grid-column: 1 / -1;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:4px;
+    }
+
+   
+    /* Main content */
+    main{
+      background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.85));
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero{
+      display:flex;
+      gap:22px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .hero .text h2{
+      margin:0 0 6px 0;
+      font-size:22px;
+    }
+    .hero .text p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .stats{
+      display:flex;
+      gap:12px;
+      margin-top:14px;
+    }
+    .stat{
+      background:linear-gradient(180deg, rgba(10,10,20,0.02), rgba(10,10,20,0.01));
+      padding:12px 14px;
+      border-radius:10px;
+      min-width:110px;
+      text-align:center;
+    }
+    .stat b{display:block;font-size:16px}
+    .stat small{color:var(--muted);font-size:12px}
+
+    hr.sep{
+      border:0;height:1px;background:linear-gradient(90deg,transparent,#e6eefb,transparent);
+      margin:18px 0 22px 0;border-radius:2px;
+    }
+
+    /* Volunteers grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+      gap:16px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:14px;
+      box-shadow: 0 6px 18px rgba(12,16,30,0.04);
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .avatar{
+      width:64px;
+      height:64px;
+      flex-shrink:0;
+      border-radius:12px;
+      background:linear-gradient(135deg,#fff 0%,#f1f5f9 100%);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      position:relative;
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .card .meta{
+      flex:1;
+    }
+    .meta h3{margin:0;font-size:15px}
+    .meta p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+
+    .tag{
+      display:inline-block;
+      margin-top:8px;
+      background:rgba(59,130,246,0.08);
+      color:#1e3a8a;
+      padding:6px 8px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:600;
+    }
+
+    /* Right sidebar */
+    
+    /* Responsive */
+    @media (max-width:980px){
+      .container{grid-template-columns: 1fr; padding-bottom: 40px}
+      aside{order:2}
+      main{order:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+    
+    <main>
+      <section class="hero" aria-labelledby="about-title">
+        <div class="text">
+        
+          <p>We partner with local communities to run education, health, and livelihood programs. Volunteers are the heart of everything we do.</p>
+
+          <div class="stats" aria-hidden="true">
+            <div class="stat"><b>120+</b><small>Volunteers</small></div>
+            <div class="stat"><b>8</b><small>Active projects</small></div>
+            <div class="stat"><b>4yrs</b><small>Impact</small></div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="sep" />
+
+      <section aria-labelledby="vol-title">
+        <h3 id="vol-title" style="margin:0 0 12px 0">Volunteer spotlight</h3>
+
+        <div class="grid" role="list">
+          <!-- Card 1 -->
+          <article class="card" role="listitem" aria-labelledby="v1-name">
+            <div class="avatar" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=0c6b54b6a3f0f3d3102a7b5d6b8f7cf3" alt="Volunteer photo">
+            </div>
+            <div class="meta">
+              <h3 id="v1-name">Asha Patel</h3>
+              <p>Community educator, leads youth literacy classes in the evening.</p>
+              <span class="tag">Education</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card" role="listitem" aria-labelledby="v2-name">
+            <div class="avatar" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=3de6c16d8e3b6f6f7d1f5f7d6c6bcd11" alt="Volunteer photo">
+            </div>
+            <div class="meta">
+              <h3 id="v2-name">Rahul Kumar</h3>
+              <p>Health outreach volunteer — organizes medical camps and screenings.</p>
+              <span class="tag">Health</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card" role="listitem" aria-labelledby="v3-name">
+            <div class="avatar" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=da3b6e1b3f7f0f0d7f2a3c4b5e6f7a2b" alt="Volunteer photo">
+            </div>
+            <div class="meta">
+              <h3 id="v3-name">Sana Begum</h3>
+              <p>Livelihood trainer — skills workshops and small business mentoring.</p>
+              <span class="tag">Livelihood</span>
+            </div>
+          </article>
+
+          <!-- Card 4 (example placeholder) -->
+          <article class="card" role="listitem" aria-labelledby="v4-name">
+            <div class="avatar" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=8d7a6a0e9f6b7e6c6d6f6b6a5c4d3e2f" alt="Volunteer photo">
+            </div>
+            <div class="meta">
+              <h3 id="v4-name">Ankit Verma</h3>
+              <p>Event coordinator — manages community events and volunteer schedules.</p>
+              <span class="tag">Coordination</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+   
+   
+  <script>
+    // small UI niceties (optional)
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

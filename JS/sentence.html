@@ -1,0 +1,23 @@
+<html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body onload="abc()">
+    <p id="para"></p>
+    <script>
+        var txt="Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio recusandae ducimus vero a dolorem, enim, ab nostrum quidem placeat nam, dolorum reprehenderit ipsum inventore! Temporibus, voluptatum totam. Repellendus, culpa ullam?"
+    var i=0;
+    function abc(){
+    setTimeout(()=>{
+        para.innerHTML+=txt.charAt(i);
+        i++;
+        abc();
+    },50);
+}
+        </script>
+    
+</body>
+</html>

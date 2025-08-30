@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       
+        .a{
+            height:100px;
+            width:100px;
+            background-color:aqua;
+             opacity:0.1;/* for blur */
+
+        }
+        .b{
+            height:100px;
+            width:100px;
+            background-color:bisque;
+            position:relative;
+            bottom:20px;
+            left:50px;
+            z-index:-1; /* take value=-1 inside */
+        }
+        .c{
+            height:100px;
+            width:100px;
+            background-color:green;
+            position:relative;
+            bottom:60px;
+            left:90px;
+            z-index:-2;
+
+        }
+        .d{
+            height:100px;
+            width:100px;
+            position:relative;
+            background-color:blue;
+            bottom:100px;
+            left:150px;
+            z-index:-3;
+        }
+        </style>
+</head>
+<body>
+    <div class="a"></div>
+    <div class="b"></div>
+    <div class="c"></div>
+    <div class="d"></div>
+    
+</body>
+</html>

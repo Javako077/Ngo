@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+        integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
+        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous"></script>
+        <style>
+          .footer {
+  background: #0f172a;
+  color: #f1f5f9;
+  padding: 40px 20px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer h2, 
+.footer h3 {
+  margin-bottom: 10px;
+  color: #38bdf8;
+}
+
+.footer-about p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin: 6px 0;
+}
+
+.footer-links ul li a {
+  text-decoration: none;
+  color: #f1f5f9;
+  transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: #38bdf8;
+}
+
+.footer-contact p, 
+.footer-contact a {
+  font-size: 14px;
+  color: #f1f5f9;
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  color: #38bdf8;
+}
+
+.footer-social .social-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social img {
+  width: 28px;
+  height: 28px;
+  filter: brightness(0) invert(1);
+  transition: transform 0.3s;
+}
+
+.footer-social img:hover {
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #94a3b8;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 15px;
+}
+:root{
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: linear-gradient(135deg,#06b6d4 0%,#3b82f6 100%);
+      --radius: 14px;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 24px rgba(20,20,40,0.06);
+      --max-width: 1100px;
+      color-scheme: light;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+     /* *{
+       box-sizing:border-box}
+    html,body{height:100%} 
+    body{
+      
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(59,130,246,0.06), transparent),
+                  radial-gradient(1000px 500px at 90% 80%, rgba(6,182,212,0.04), transparent),
+                  var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:#0f172a;
+      line-height:1.45;
+      padding:48px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    } */
+     header{
+      grid-column: 1 / -1;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:4px;
+      
+    }
+
+   
+    /* Main content */
+    main{
+      background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.85));
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero{
+      display:flex;
+      gap:22px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .hero .text h2{
+      margin:0 0 6px 0;
+      font-size:22px;
+    }
+    .hero .text p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .stats{
+      display:flex;
+      gap:12px;
+      margin-top:14px;
+    }
+    .stat{
+      background:linear-gradient(180deg, rgba(10,10,20,0.02), rgba(10,10,20,0.01));
+      padding:12px 14px;
+      border-radius:10px;
+      min-width:110px;
+      text-align:center;
+    }
+    .stat b{display:block;font-size:16px}
+    .stat small{color:var(--muted);font-size:12px}
+
+    hr.sep{
+      border:0;height:1px;background:linear-gradient(90deg,transparent,#e6eefb,transparent);
+      margin:18px 0 22px 0;border-radius:2px;
+    }
+
+    /* Volunteers grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+      gap:16px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:14px;
+      box-shadow: 0 6px 18px rgba(12,16,30,0.04);
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .avatar{
+      width:64px;
+      height:64px;
+      flex-shrink:0;
+      border-radius:12px;
+      background:linear-gradient(135deg,#fff 0%,#f1f5f9 100%);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      position:relative;
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .card .meta{
+      flex:1;
+    }
+    .meta h3{margin:0;font-size:15px}
+    .meta p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+
+    .tag{
+      display:inline-block;
+      margin-top:8px;
+      background:rgba(59,130,246,0.08);
+      color:#1e3a8a;
+      padding:6px 8px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:600;
+    }
+
+    /* Right sidebar */
+    
+    /* Responsive */
+    @media (max-width:980px){
+      .container{grid-template-columns: 1fr; padding-bottom: 40px}
+      aside{order:2}
+      main{order:1}
+    }
+       
+       </style>
+
+</head>
+<body >
+   <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12 p-0">
+                <nav class="navbar navbar-expand-lg navbar-light bg-info"  >
+       <img src="image/logo.png" alt="logo" height="50px" width="50px" style="border-radius:50%;">
+   <a class="navbar-brand" href="#">NGO</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item active">
+        <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="aboutngo.html">About</a>
+      </li>
+       <li class="nav-item">
+        <a class="nav-link" href="donateform.html">Donate</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="Contact.html">Contact</a>
+      </li>
+
+      <!-- <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+         Donate
+        </a> -->
+        <!-- <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <a class="dropdown-item" href="#">Action</a>
+          <a class="dropdown-item" href="#">Another action</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="#">Something else here</a>
+        </div> -->
+      </li>
+      <li class="nav-item">
+        <a class="nav-link disabled" href="#">Disabled</a>
+      </li>
+    </ul>
+    <form class="form-inline my-2 my-lg-0">
+      <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
+      <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+    </form>
+  </div>
+</nav>
+</div>
+</div>
+ <div class="row">
+            <div class="col-sm-12">
+                <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+  <ol class="carousel-indicators">
+    <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+    <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+    <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+  </ol>
+  <div class=" carousel-inner">
+    <div class="carousel-item active">
+      <img class="d-block w-100" src="image/ngoslide2.jpeg" alt="First slide" height="400px"  >
+       <div class="carousel-caption d-none d-md-block">
+    <h5 style="color:rgb(126, 214, 236);font-size:30px; font-weight:bold;">Software Development</h5>
+    <p>...</p>
+  </div>
+    </div>
+    <div class="carousel-item">
+      <img class="d-block w-100" src="image/ngoslide3.jpeg" alt="Second slide" height="400px">
+       <div class="carousel-caption d-none d-md-block">
+    <h5 style="color:rgb(35, 19, 180);font-size:30px; font-weight:bold;">Mobile development</h5>
+    <p>...</p>
+  </div>
+    </div>
+    <div class="carousel-item">
+      <img class="d-block w-100" src="image/ngoslide1.jpeg" alt="Third slide" height="400px">
+       <div class="carousel-caption d-none d-md-block">
+    <h5 style="color:rgb(243, 238, 238); font-size:30px; font-weight:bold;">Web Development</h5>
+    <p>...</p>
+  </div>
+    </div>
+  </div>
+   <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="sr-only">Previous</span>
+  </a>
+  <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="sr-only">Next</span>
+  </a>
+</div>
+            </div>
+        </div>
+         <div class="row">
+            <div class="col-sm-4">
+                <center>
+                    <img src="image/ngo1.jpeg" alt="..." class="rounded-circle" height="200px" width="200px" style="margin-top:50px;">
+                   <h4>Child educations</h4>
+                  <p>
+                    NGOs focusing on child education, such as CRY, Smile Foundation, and Save the Children, improve access to quality schooling, promote girls' empowerment, create safe learning environments, and provide holistic support including nutrition and health for underprivileged children in India.
+
+                  </p>                  
+                    <button type="button" class="btn btn-outline-primary">View Profile</button>
+         
+                </center>
+            </div>
+            <div class="col-sm-4">
+                <center>
+                    <img src="image/ngo2.jpeg" alt="..." class="rounded-circle" height="200px" width="200px" style="margin-top:50px;">
+                    <h4>Volunteers</h4>
+                   <p>
+                     
+AI Overview
+NGO volunteers contribute their time and skills to support non-profit organizations, which are often understaffed and rely on volunteer support to advance their causes, such as education, health, and environmental conservation.
+
+                   </p>                  
+                    <button type="button" class="btn btn-outline-primary">View Profile</button>
+         
+                </center>
+            </div>
+            <div class="col-sm-4">
+                <center>
+                    <img src="image/ngoevs.jpeg" alt="..." class="rounded-circle" height="200px" width="200px" style="margin-top:50px;">
+                     <h4>Environments</h4>
+                    <p>
+                        
+An Environmental Non-Governmental Organization (ENGO) is a non-profit, non-governmental body that advocates for environmental protection, conservation, and sustainability through public education, advocacy, research, and direct action against issues like climate change, pollution, and deforestation.
+                    </p>
+                     <button type="button" class="btn btn-outline-primary">View Profile</button>
+         
+                    </center>
+            </div>
+        </div>
+        <br>
+        <br>
+        <br>
+        <br>
+       <div class="card-group">
+  <div class="card" style="margin:10px;">
+   
+    <img class="card-img-top" src="image/ngodonation.jpeg" alt="Card image cap"   style=" width:70%;box-shadow:0px 5px 5px grey;border-radius:15px; margin-left:0px; margin-top:10px;">
+    
+    <div class="card-body">
+      <h5 class="card-title">Donations</h5>
+      <p class="card-text">An NGO donation description details how financial or in-kind contributions to a non-governmental organization (NGO) are used to support various societal causes, such as education, healthcare, and environmental conservation, to help underprivileged communities</p>
+      <p class="card-text"><small class="text-muted">...</small></p>
+    </div>
+  </div>
+  <div class="card" style="margin:10px;">
+    <img class="card-img-top" src="image/ngoday.jpeg" alt="Card image cap"  style=" width:80%;box-shadow:0px 5px 5px grey;border-radius:15px;margin-left:0px;;margin-top:15px;">
+    <div class="card-body">
+      <h5 class="card-title">World NGO Day</h5>
+      <p class="card-text">On this World NGO Day, Anera honors the critical role that nonprofits and NGOs play in fostering a healthy, safe, and equitable world. These organizations fill essential gaps in services, advocate for vulnerable populations, and respond to crises where governments or private entities may be unable or unwilling to act.</p>
+      <p class="card-text"><small class="text-muted">...</small></p>
+    </div>
+  </div>
+  <div class="card" style="margin:10px;">
+    <img class="card-img-top" src="image/ngoedu.jpeg" alt="Card image cap"  style=" width:70%;box-shadow:0px 5px 5px grey;border-radius:15px;margin-left:0px;margin-top:10px;">
+    <div class="card-body">
+      <h5 class="card-title">Educations</h5>
+      <p class="card-text">An education NGO is a non-governmental organization focused on providing educational programs and support outside of government systems, often targeting marginalized communities or specific needs like adult literacy, teacher training, and curriculum development.</p>
+      <p class="card-text"><small class="text-muted">...</small></p>
+    </div>
+  </div>
+</div>
+<br>
+<br>
+<br>
+<section style="background-color:#c9ccd4;height:200px;box-shadow:0px 5px 8px grey;">
+   <center>
+     <h1>FAQ's</h1>
+   </center>
+   <ul>
+        <li><a href="#">What is NGO?</a></li>
+        <li><a href="#">How does Helping hand india NGO make a difference?</a></li>
+         <li><a href="#">How can I contribute to this organization?</a></li>
+         <li><a href="#">What will NGO do with my Donation?</a></li>
+         <li><a href="#">Is the website safe to make online payments?</a></li>
+     </ul>
+    
+</section>
+<br>
+<br>
+<br>
+ <header >
+    <main style="width:100%;">
+      <section class="hero" aria-labelledby="about-title" >
+        <div class="text">
+        
+          <p>We partner with local communities to run education, health, and livelihood programs. Volunteers are the heart of everything we do.</p>
+
+          <div class="stats" aria-hidden="true">
+            <div class="stat"><b>120+</b><small>Volunteers</small></div>
+            <div class="stat"><b>8</b><small>Active projects</small></div>
+            <div class="stat"><b>4yrs</b><small>Impact</small></div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="sep" />
+
+      <section aria-labelledby="vol-title">
+        <h3 id="vol-title" style="margin:0 0 12px 0">Volunteer spotlight</h3>
+
+        <div class="grid" role="list">
+          <!-- Card 1 -->
+          <article class="card" role="listitem" aria-labelledby="v1-name">
+            <div class="avatar" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=0c6b54b6a3f0f3d3102a7b5d6b8f7cf3" alt="Volunteer photo">
+            </div>
+            <div class="meta">
+              <h3 id="v1-name">Asha Patel</h3>
+              <p>Community educator, leads youth literacy classes in the evening.</p>
+              <span class="tag">Education</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card" role="listitem" aria-labelledby="v2-name">
+            <div class="avatar" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=3de6c16d8e3b6f6f7d1f5f7d6c6bcd11" alt="Volunteer photo">
+            </div>
+            <div class="meta">
+              <h3 id="v2-name">Rahul Kumar</h3>
+              <p>Health outreach volunteer — organizes medical camps and screenings.</p>
+              <span class="tag">Health</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card" role="listitem" aria-labelledby="v3-name">
+            <div class="avatar" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=da3b6e1b3f7f0f0d7f2a3c4b5e6f7a2b" alt="Volunteer photo">
+            </div>
+            <div class="meta">
+              <h3 id="v3-name">Sana Begum</h3>
+              <p>Livelihood trainer — skills workshops and small business mentoring.</p>
+              <span class="tag">Livelihood</span>
+            </div>
+          </article>
+
+          <!-- Card 4 (example placeholder) -->
+          <article class="card" role="listitem" aria-labelledby="v4-name">
+            <div class="avatar" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=8d7a6a0e9f6b7e6c6d6f6b6a5c4d3e2f" alt="Volunteer photo">
+            </div>
+            <div class="meta">
+              <h3 id="v4-name">Ankit Verma</h3>
+              <p>Event coordinator — manages community events and volunteer schedules.</p>
+              <span class="tag">Coordination</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    </header>
+
+
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- NGO Info -->
+    <div class="footer-about">
+      <h2>Community NGO</h2>
+      <p>Working together to build brighter futures through education, health, and community support.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Volunteer</a></li>
+        <li><a href="#">Donate</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>Email: <a href="mailto:info@communityngo.org">info@communityngo.org</a></p>
+      <p>Phone: <a href="tel:+911234567890">+91 12345 67890</a></p>
+      <p>Address: 123 NGO Street, New Delhi, India</p>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384005.png" alt="Facebook"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384017.png" alt="Twitter"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384015.png" alt="Instagram"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384014.png" alt="LinkedIn"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <p>© 2025 Community NGO. All rights reserved.</p>
+  </div>
+</footer>
+</div>
+
+ 
+</body>
+</html>

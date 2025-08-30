@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    h1{
+        text-align: center;
+
+
+    }
+    table,tr,td{
+        height:100px;
+        width:350px;
+        text-align: center;
+        border:1px solid black;
+        border-collapse:collapse;
+        margin-left:500px;
+        margin-right:100px;
+        background-color: aquamarine;
+        color:black;
+        font-size:55px;
+        font-weight:bold;
+        box-shadow:0px 2px 3px grey;
+        cursor: pointer;
+
+    }
+    /* table tr td{
+        height:150px;
+        width:150px;
+    } */
+    </style>
+</head>
+<body>
+    <h1>Tic Tac Toe</h1>
+    <h4>Timer:<span id="time">00:00</span></h4>
+
+    <table border="2px" align="center">
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+         <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+         <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </table>
+    <h2 id="hint"></h2>
+    <script>
+        //var hint;
+        var gamestate=[0,0,0,0,0,0,0,0,0];
+        var winpositions=[
+            [0,1,2],
+            [3,4,5],
+            [6,7,8],
+            [0,3,6],
+            [1,4,7],
+            [2,5,8],
+            [0,4,8],
+            [2,4,6]
+        ]
+       var turn=1;//1 =x,2=o, 
+       //add onclick function to all TD tag
+       var alltd=document.querySelectorAll("td");
+       alltd.forEach((td,index)=>{
+        td.onclick=function(){
+            tap(this,index);
+        }
+
+       })
+       //define tap function
+       function tap(td,index){
+        if(totalseconds==0)
+       {
+        hint.innerHTML("Time Up!");
+        return false;
+
+       }
+       if(totalseconds==60)
+       {
+        timer()
+
+       }
+       // alert(index);//for cehcking the index
+       if(turn==1 && gamestate[index]==0)
+       {
+        td.innerHTML="X";
+        gamestate[index]=1;
+        turn=2;
+
+
+       }
+       else if(turn==2 && gamestate[index]==0)
+       {
+        td.innerHTML="O";
+        gamestate[index]=2;
+        turn=1;
+
+    }
+    checkwinner();
+    
+   // console.log(gamestate);
+       }
+       function checkwinner()
+       {
+        var winner=0;
+        for(var pos of winpositions){
+            if(gamestate[pos[0]]==gamestate[pos[1]]&&gamestate[pos[1]]==gamestate[pos[2]]&&gamestate[pos[0]]!=0){
+                winner=gamestate[pos[0]];
+                turn=0;
+
+            }
+        }
+        if(winner==1){
+            hint.innerHTML="X is winner"
+            const msg=new SpeechSynthesisUtterance("x is winner")
+            window.speechSynthesis.speak(msg);
+        }
+        else if(winner==2){
+            hint.innerHTML="O is winner"
+            const msg=new SpeechSynthesisUtterance("o is winner")
+            window.speechSynthesis.speak(msg);
+  
+        }
+        //check game draw 
+        if(winner==0&&!gamestate.includes(0))// includes for check
+        {
+            hint.innerHTML="Game Draw"
+            const msg=new SpeechSynthesisUtterance("Game Draw")
+            window.speechSynthesis.speak(msg);
+  
+            turn=0;
+
+        }
+
+       }
+       var totalseconds=60;
+       function timer(){
+        totalseconds--;
+        var m=totalseconds/60;
+        m=parseInt(m);
+        var s=totalseconds%60;
+        time.innerHTML=m+":"+s;
+        if(totalseconds>0&& turn>0){
+            setTimeout(()=>{
+                timer();
+
+            },1000);
+        }
+        
+
+       }
+
+
+
+        </script>
+    
+</body>
+</html>

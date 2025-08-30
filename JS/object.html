@@ -1,0 +1,76 @@
+<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var student={
+            name:"piyush",
+            age:23,
+            session:2024,
+            start:function(){
+                document.write("new session");
+                this.session++;
+
+            }
+            
+
+
+        }
+        document.write(student.name);
+        student.start();
+        document.write(student.session);
+
+
+        var user={
+        name:"Aman",
+        city:"lucknow",
+        mobile:12334556,
+
+    
+
+    }
+
+    //document.write(user.name)
+    var user=[
+        {
+        name:"Aman",
+        city:"lucknow",
+        mobile:12334556,
+    },
+    {
+        name:"Piyush",
+        city:"Pune",
+        mobile:123345567,
+    },
+    {
+        name:"Prakher",
+        city:"Sultanpur",
+        mobile:123348489,
+    },
+
+    ];
+    document.write("<table border='1'>")
+    for(var a of user){
+        var b=`<tr>
+            <td>${a.name}</td>
+            <td>${a.city}</td>
+            <td>${a.mobile}</td>
+            </tr>`;
+            document.write(b)
+    }
+    document.write("</table>")
+
+
+
+        </script>
+
+
+    
+    
+</body>
+</html>

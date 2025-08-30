@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .a{
+            height:100px;
+            width:300px;
+            transition:1s ease-in-out;
+            background-color:red;
+            margin:100px auto;
+        }
+        .a:hover{
+            /* width:500px; */
+            transform:scale(1.5);/*zooming in and zooming out*/
+            background-color:aqua;
+            transform:rotate(90deg);
+            transform:skew(50deg);
+            /* transform:matrix(25deg); */
+        }
+         .b{
+            height:100px;
+            width:300px;
+            transition:1s ease-in-out;
+            background-color:red;
+            margin:100px auto;
+            
+        }
+        .b:hover{
+            background-color:aquamarine;
+            transform:scale(1.5);
+            transform:scaleX(1.6);
+            transform:scaleY(1.7);
+            transform:matrix(1.2,0.5,0.5,1.6);
+
+        }
+    </style>
+</head>
+<body>
+    <div class="a"></div>
+    <div class="b"></div>
+
+    
+</body>
+</html>
